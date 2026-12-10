@@ -1,0 +1,2117 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#151515"><title>KRUG · Mini App</title><style>
+:root{color-scheme:dark;--bg:#141414;--panel:#202020;--line:#343230;--text:#f7f3ef;--muted:#a19b96;--peach:#ffb89a}*{box-sizing:border-box}body{margin:0;background:#0c0c0c;color:var(--text);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);border-radius:15px;padding:13px 15px;background:#282727;text-align:left;min-height:44px;transition:background .15s,transform .15s}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--peach);outline-offset:2px}.primary{background:var(--peach);color:#241914;font-weight:700;border-color:var(--peach)}.shell{max-width:480px;min-height:100dvh;background:var(--bg);margin:auto;position:relative;box-shadow:0 0 90px #000;display:flex;flex-direction:column}.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:15px 19px;background:#141414ed;backdrop-filter:blur(16px);border-bottom:1px solid #292929}.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:850;letter-spacing:3px}.brand img{width:37px;height:37px;border-radius:12px}.demo{font:10px/1.2 system-ui;letter-spacing:1.6px;color:var(--muted);display:block}.role-select{max-width:145px;background:#252525;border:1px solid #373737;color:var(--text);padding:10px;border-radius:12px;font-size:12px}.role-select option{background:#242424}.main{padding:20px 19px 110px;flex:1}h2{font-size:30px;line-height:1.12;letter-spacing:-1.3px;margin:2px 0 12px;font-weight:780}h3{font-size:17px;margin:0 0 8px}p{white-space:pre-line;color:var(--muted);margin:8px 0 15px;overflow-wrap:anywhere}small,.hint{color:var(--muted);font-size:12px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--peach);font-weight:650;margin-bottom:8px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:23px 0 11px}.sectionhead h3{margin:0}.link{min-height:32px;background:transparent;border:0;padding:4px;color:var(--peach);font-size:13px}.balance{background:var(--peach);color:#251b16;border-radius:24px;padding:19px;position:relative;overflow:hidden;isolation:isolate;margin:16px 0}.balance:before,.balance:after{content:'';position:absolute;border:1px solid #a96e5666;border-radius:50%;width:185px;height:185px;right:-40px;top:-50px;z-index:-1;box-shadow:0 0 0 17px #e6a285,0 0 0 34px #ffb89a,0 0 0 35px #ae71595e}.balance:after{width:75px;height:75px;right:13px;top:8px;box-shadow:none}.balance .hint{color:#634335}.points{font-size:53px;letter-spacing:-3px;line-height:1.08;font-weight:780;margin:8px 0 0}.balance button{width:100%;margin-top:16px;background:#251b16;color:var(--peach);text-align:center;border:0;font-weight:650}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--panel);padding:14px;min-height:105px;border:1px solid #302e2c}.tile .symbol{color:var(--peach);display:block;margin-bottom:10px}.tile strong{display:block;font-size:15px}.tile small{display:block;margin-top:3px}.event{width:100%;display:block;padding:7px;background:var(--panel);border-radius:19px;margin:0 0 12px;overflow:hidden}.poster{height:133px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;border-radius:13px;background:radial-gradient(ellipse at 70% 40%,#795042,#382b30 55%,#211d23);isolation:isolate}.poster:before{content:'';position:absolute;width:175px;height:175px;border-radius:50%;right:2px;top:-22px;background:repeating-radial-gradient(ellipse at center,transparent 0 9px,#ffb89a55 10px 11px,transparent 12px 17px);transform:rotate(-30deg) scaleX(.8);z-index:-1}.poster.alt{background:radial-gradient(ellipse at 80% 60%,#51465c,#231f2f 70%)}.poster.alt:before{border-radius:15px;transform:rotate(38deg);background:repeating-linear-gradient(90deg,transparent 0 12px,#eab9ad44 13px 14px)}.poster small{letter-spacing:2px;color:#edc1ae;font-size:10px}.poster b{font-size:29px;line-height:1.05;max-width:75%;letter-spacing:-1px;margin-top:5px;text-transform:uppercase}.eventbody{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 8px 7px}.eventbody strong{display:block;font-size:15px}.eventbody small{display:block;margin-top:4px}.pill{border-radius:99px;background:#ffb89a18;color:var(--peach);font-size:11px;padding:6px 9px;white-space:nowrap}.actions,form{display:grid;gap:9px;margin:14px 0}.actions button{width:100%}.card{padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:10px 0}.card p{margin:5px 0 10px}.qr{display:grid;justify-items:center;gap:10px;background:#222;border-radius:20px;padding:20px;margin:18px 0}.qr canvas{width:min(100%,210px);height:auto;border-radius:12px;image-rendering:pixelated}.qr code{font-size:14px;letter-spacing:.07em;color:var(--peach);overflow-wrap:anywhere}input{display:block;width:100%;margin-top:6px;border-radius:12px;border:1px solid #44413f;background:#1a1a1a;color:#fff;padding:13px}label{color:var(--muted);font-size:13px}.status{color:var(--peach);font-weight:600}.status:empty{display:none}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);padding:9px 10px max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;background:#1b1b1bf5;backdrop-filter:blur(18px);border-top:1px solid #333;z-index:10}.bottom button{background:transparent;border:0;display:grid;justify-items:center;gap:4px;padding:4px 3px;color:#9d9995;font-size:10px;flex:1;min-width:0}.bottom button.active{color:var(--peach)}svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.foot{padding:0 19px 105px;color:#8f8985;font-size:11px;display:flex;justify-content:space-between;gap:10px;align-items:center}.foot button{background:none;border:none;color:#b1a39b;font-size:11px;padding:0;min-height:32px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stat{background:#242424;padding:12px 10px;border-radius:13px}.stat b{display:block;font-size:24px}.stat small{font-size:11px}.empty{padding:23px;background:#202020;border:1px dashed #48423e;border-radius:16px;text-align:center;color:#aaa}.ticket{border:1px solid #443e39;background:#242222;border-radius:17px;padding:16px;margin:10px 0;width:100%;display:block}.ticket strong{font-size:17px;display:block;margin:7px 0}.ticket small{display:block}.artistrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #333}.artistrow b{font-size:16px}.artistrow small{display:block}.heroicon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#ffb89a18;color:var(--peach)}@media(min-width:650px){.shell{border-left:1px solid #272727;border-right:1px solid #272727}}@media(max-width:360px){.main{padding-left:12px;padding-right:12px}.top{padding:12px}.poster b{font-size:24px}}
+
+button.stat {border:1px solid var(--line);position:relative}
+button.stat::after {content:'›';position:absolute;top:11px;right:9px;color:var(--peach)}
+button.stat small {color:var(--text)}
+.balance button.balance-points {background:transparent;color:inherit;text-align:left;padding:0;margin:0}
+.balance-points span {display:block}
+.history-heading {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.history-heading h3 {margin:0}
+.history-heading .pill {color:var(--peach)}
+.artist-link {display:flex;align-items:center;gap:12px;width:100%;border-radius:8px;color:inherit;text-decoration:none}
+.artist-link.artist-rank {border-radius:16px}
+.artist-link:focus-visible {outline:2px solid var(--peach);outline-offset:4px}
+.artist-link strong,.artist-link small {display:block}
+.artist-link small {color:var(--muted);margin-top:3px}
+.artist-link > span:last-child {color:var(--peach);font-size:24px;margin-left:auto}
+.artist-art {
+  --ink:#f7d8af;--base:#694435;--shadow:#211515;
+  flex:none;position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 68% 28%,var(--ink),transparent 58%),linear-gradient(145deg,var(--base),var(--shadow));
+}
+.artist-art::before,.artist-art::after {content:'';position:absolute;inset:0;pointer-events:none}
+.artist-art::before {
+  background:repeating-radial-gradient(ellipse at 72% 39%,transparent 0 7%,#1710166b 7.5% 8.5%,transparent 9% 12%);
+  transform:scale(1.25) rotate(-18deg);
+}
+.artist-art::after {background:linear-gradient(0deg,#100c10b8,transparent 58%);z-index:-1}
+.artist-art--mira {--ink:#ffb68f;--base:#8c4749;--shadow:#37213a}
+.artist-art--signal {--ink:#e0e9a1;--base:#559490;--shadow:#152d39}
+.artist-art--signal::before {background:repeating-linear-gradient(131deg,transparent 0 9%,#10292e82 9.5% 10.5%,transparent 11% 14%)}
+.artist-art--alta {--ink:#ff8b66;--base:#96384e;--shadow:#301727}
+.artist-art--alta::before {background:repeating-conic-gradient(from 28deg at 67% 34%,#301727a8 0deg 5deg,transparent 6deg 25deg)}
+.artist-art--lumen {--ink:#d7b8ff;--base:#7067bb;--shadow:#231836}
+.artist-art--lumen::before {background:repeating-radial-gradient(ellipse at 67% 30%,transparent 0 12%,#f8e5ff73 13% 14%,transparent 15% 16%)}
+.artist-art--thumb {width:48px;height:48px;border-radius:10px}
+.artist-art--cover {display:grid;align-items:end;min-height:180px;aspect-ratio:16/9;border-radius:18px;padding:18px}
+.artist-art--cover span {font-size:clamp(28px,9vw,54px);line-height:1;font-weight:800;z-index:1;text-shadow:0 2px 18px #090609}
+</style></head><body><div class="shell"><header class="top"><div class="brand"><img alt="KRUG" src="data:image/png;base64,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"><div>KRUG<span class="demo">MINI APP / DEMO</span></div></div><div id="roles"></div></header><main class="main" id="panel"></main><div class="foot"><span id="save">Локальное демо · v1.1</span><button id="reset">Сбросить демо</button></div><nav class="bottom" id="tabs" aria-label="Разделы"></nav></div><script>
+/*
+QRCode for JavaScript, copyright (c) 2009 Kazuhiko Arase.
+The vendored QR encoder is distributed under the MIT license.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const QRCode = (() => {
+const modules = {
+  'QR8bitByte': (module, require) => {
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+  },
+  'QRBitBuffer': (module, require) => {
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+  },
+  'QRErrorCorrectLevel': (module, require) => {
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+  },
+  'QRMaskPattern': (module, require) => {
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+  },
+  'QRMath': (module, require) => {
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+  },
+  'QRMode': (module, require) => {
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+  },
+  'QRPolynomial': (module, require) => {
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+  },
+  'QRRSBlock': (module, require) => {
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+  },
+  'QRUtil': (module, require) => {
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+  },
+  'index': (module, require) => {
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+  }
+};
+const cache = new Map();
+function load(path) {
+  const name = path.replace(/^\.\//, '');
+  if (!cache.has(name)) {
+    const module = { exports: {} };
+    cache.set(name, module);
+    modules[name](module, load);
+  }
+  return cache.get(name).exports;
+}
+return load('index');
+})();
+</script><script>
+const storageKey = 'krug-mini-v1';
+const club = 'Кочевники';
+const hour = 3600000;
+const artistBonus = 3;
+const visitBonus = 11;
+const panel = document.querySelector('#panel');
+const roles = document.querySelector('#roles');
+let role = 'Гость';
+let activeGuest = 'main';
+
+function initial() {
+  const now = Date.now();
+  return {
+    guests: { main: { name: 'Алекс', nick: '@alex_demo', code: 'GUEST-ALEX' }, demo: { name: 'Саша', nick: '@sasha_demo', code: 'GUEST-SASHA' } },
+    tickets: { main: {}, demo: {} },
+    events: [
+      { name: 'Первая волна', at: now + hour, price: 0, cap: 60, line: 'Mira / Soft Signal', desc: 'Электронный лайв и ночной DJ-сет.' },
+      { name: 'После полуночи', at: now + 30 * hour, price: 600, cap: 40, line: 'Alta / Lumen', desc: 'Танцевальная ночь с приглашёнными артистами.' }
+    ],
+    meetings: [],
+    links: []
+  };
+}
+
+function randomCode(prefix) {
+  return prefix + Array.from(crypto.getRandomValues(new Uint8Array(5)), byte =>
+    byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved?.guests && Array.isArray(saved.meetings)) return saved;
+    const previous = null;
+    if (previous?.events && previous.tickets) {
+      const migrated = initial();
+      migrated.events = previous.events;
+      migrated.tickets.main = previous.tickets;
+      if (previous.user) migrated.guests.main = { ...previous.user, code: randomCode('GUEST-') };
+      return migrated;
+    }
+  } catch {}
+  return initial();
+}
+
+let db = load();
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(db));
+  } catch {
+    document.querySelector('#save').textContent = 'Данные доступны до закрытия страницы';
+  }
+}
+
+function node(tag, text, parent) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+function button(parent, title, action, primary = false) {
+  const element = node('button', title, parent);
+  element.type = 'button';
+  element.onclick = action;
+  if (primary) element.className = 'primary';
+  return element;
+}
+
+function screen(title, description = '') {
+  panel.replaceChildren();
+  node('h2', title, panel);
+  if (description) node('p', description, panel);
+}
+
+function actions(parent = panel) {
+  const group = node('div', '', parent);
+  group.className = 'actions';
+  return group;
+}
+
+function back(group, action = home) {
+  button(group, '← Назад', action);
+}
+
+function status() {
+  const message = node('p', '', panel);
+  message.className = 'status';
+  message.setAttribute('role', 'status');
+  return message;
+}
+
+function fields(specifications, submit, action) {
+  const form = node('form', '', panel);
+  const inputs = specifications.map(([title, type, value, min]) => {
+    const label = node('label', title, form);
+    const input = node('input', '', label);
+    input.type = type;
+    input.required = true;
+    input.value = value ?? '';
+    if (min !== undefined) input.min = min;
+    if (type === 'text') input.maxLength = 180;
+    return input;
+  });
+  node('button', submit, form).className = 'primary';
+  form.onsubmit = event => {
+    event.preventDefault();
+    const values = inputs.map(input => input.value.trim());
+    if (values.every(Boolean)) action(...values);
+  };
+  return inputs;
+}
+
+function rolebar() {
+  roles.replaceChildren();
+  for (const name of ['Гость', 'Сотрудник входа', 'Админ']) {
+    const option = button(roles, name, () => {
+      role = name;
+      rolebar();
+      home();
+    });
+    option.setAttribute('aria-pressed', String(role === name));
+  }
+}
+
+const fmt = timestamp => new Intl.DateTimeFormat('ru', {
+  day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
+}).format(timestamp);
+
+function guest() {
+  return db.guests[activeGuest];
+}
+
+function ticketsFor(id = activeGuest) {
+  return db.tickets[id];
+}
+
+function confirmedVisits(id) {
+  return Object.entries(ticketsFor(id))
+    .filter(([, ticket]) => ticket.used)
+    .map(([index, ticket]) => ({ event: db.events[index], at: ticket.used }));
+}
+
+function visits(id) {
+  return confirmedVisits(id).length;
+}
+
+function guestMeetings(id) {
+  return db.meetings.filter(meeting => meeting.guest === id);
+}
+
+function score(id) {
+  return visits(id) * visitBonus + guestMeetings(id).length * artistBonus;
+}
+
+function eventArtists(index) {
+  return [...new Set(db.events[index].line.split(/\s*[/,;\n]+\s*/).map(name => name.trim()).filter(Boolean))]
+    .map((name, position) => ({ name, code: 'ART-' + (index + 1) + '-' + (position + 1) }));
+}
+
+function entryWindow(event) {
+  const difference = Date.now() - event.at;
+  return difference >= -2 * hour && difference <= 12 * hour;
+}
+
+function qr(parent, code, label) {
+  const drawing = new QRCode(-1, 0);
+  drawing.addData(code);
+  drawing.make();
+  const figure = node('figure', '', parent);
+  figure.className = 'qr';
+  const canvas = node('canvas', '', figure);
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', label);
+  const size = drawing.getModuleCount();
+  const scale = 6;
+  canvas.width = canvas.height = (size + 8) * scale;
+  const context = canvas.getContext('2d');
+  context.fillStyle = '#fff';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.fillStyle = '#111';
+  for (let row = 0; row < size; row++) {
+    for (let column = 0; column < size; column++) {
+      if (drawing.isDark(row, column)) {
+        context.fillRect((column + 4) * scale, (row + 4) * scale, scale, scale);
+      }
+    }
+  }
+  node('code', code, node('figcaption', '', figure));
+}
+
+function qrUpload(input, message) {
+  if (!('BarcodeDetector' in window)) return;
+  const label = node('label', 'Загрузить фото QR', panel);
+  label.className = 'upload';
+  const file = node('input', '', label);
+  file.type = 'file';
+  file.accept = 'image/*';
+  file.onchange = async () => {
+    if (!file.files[0]) return;
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(file.files[0]);
+      const detector = new BarcodeDetector({ formats: ['qr_code'] });
+      const [result] = await detector.detect(bitmap);
+      if (!result) {
+        message.textContent = 'QR не найден. Попробуй другое фото или введи код вручную.';
+        return;
+      }
+      input.value = result.rawValue;
+      input.form.requestSubmit();
+    } catch {
+      message.textContent = 'Не удалось прочитать фото. Введи код вручную.';
+    } finally {
+      bitmap?.close();
+      file.value = '';
+    }
+  };
+}
+
+function home() {
+  if (role === 'Сотрудник входа') return door();
+  if (role === 'Админ') return admin();
+  screen('Главное меню', guest() ? 'Гость · ' + guest().name : 'Клуб «Кочевники»');
+  const menu = actions();
+  button(menu, 'Афиша', agenda, true);
+  button(menu, 'Мои билеты', tickets);
+  button(menu, 'Профиль', profile);
+  button(menu, 'Мой круг', connections);
+  button(menu, 'Рейтинг артистов', artistsRanking);
+  button(menu, 'Рейтинг клубов', clubRanking);
+  button(menu, 'Сменить тестового гостя', chooseGuest);
+}
+
+function chooseGuest() {
+  screen('Тестовые гости', 'Используй два профиля в этом браузере, чтобы проверить обмен личными кодами.');
+  const menu = actions();
+  for (const [id, person] of Object.entries(db.guests)) {
+    const option = button(menu, person?.name ?? 'Мой профиль', () => {
+      activeGuest = id;
+      home();
+    });
+    option.setAttribute('aria-pressed', String(id === activeGuest));
+  }
+  back(menu);
+}
+
+function upcoming(event) {
+  return !event.off && Date.now() <= event.at + 12 * hour;
+}
+
+function agenda() {
+  screen('Афиша', club + ' · тестовые события');
+  const menu = actions();
+  db.events.forEach((event, index) => {
+    if (upcoming(event)) button(menu, event.name + ' · ' + fmt(event.at), () => eventCard(index));
+  });
+  back(menu);
+}
+
+function eventCard(index) {
+  const event = db.events[index];
+  screen(event.name, [club + ' · ' + fmt(event.at), event.desc, 'Лайнап · ' + event.line,
+    event.price ? event.price + ' ₽ на входе' : 'Вход свободный'].join('\n'));
+  const menu = actions();
+  if (ticketsFor()[index]) button(menu, 'Открыть мой билет', () => ticketCard(index), true);
+  else if (!event.off && Date.now() < event.at) {
+    button(menu, 'Иду · получить билет', () => withProfile(() => book(index)), true);
+  }
+  button(menu, 'Встреча с артистом', () => withProfile(() => meetArtist(index)));
+  back(menu, agenda);
+}
+
+function withProfile(next) {
+  if (guest()) return next();
+  screen('Создать демопрофиль?', 'Можно ввести вымышленные имя и ник.');
+  const menu = actions();
+  button(menu, 'Согласен, создать профиль', () => {
+    screen('Как тебя представить?');
+    fields([['Имя', 'text'], ['Ник для рейтинга (или «−» для имени)', 'text', '−']],
+      'Продолжить', (name, nick) => {
+        db.guests[activeGuest] = { name, nick: nick === '−' ? name : nick, code: randomCode('GUEST-') };
+        save();
+        next();
+      });
+    back(actions(), home);
+  }, true);
+  back(menu);
+}
+
+function eventTickets(index) {
+  return Object.values(db.tickets).map(tickets => tickets[index]).filter(Boolean);
+}
+
+function book(index) {
+  const event = db.events[index];
+  if (ticketsFor()[index]) return ticketCard(index);
+  if (event.off || Date.now() >= event.at || eventTickets(index).length >= event.cap) {
+    screen(event.name, 'Регистрация закрыта или все места заняты.');
+    back(actions(), () => eventCard(index));
+    return;
+  }
+  ticketsFor()[index] = { code: randomCode('KRUG-'), used: false };
+  save();
+  ticketCard(index);
+}
+
+function ticketCard(index) {
+  const ticket = ticketsFor()[index];
+  const event = db.events[index];
+  const state = event.off ? 'Событие отменено' : ticket.used ? 'Вход подтверждён' : 'Билет оформлен';
+  screen(event.name, fmt(event.at) + ' · ' + club + '\n' + state);
+  if (!event.off) qr(panel, ticket.code, 'QR билета');
+  const menu = actions();
+  if (!event.off && !ticket.used) {
+    button(menu, 'Проверить билет в демо', () => {
+      role = 'Сотрудник входа';
+      rolebar();
+      scanTicket(index, ticket.code);
+    }, true);
+  }
+  button(menu, 'Встреча с артистом', () => meetArtist(index));
+  back(menu, tickets);
+}
+
+function tickets() {
+  screen('Мои билеты', Object.keys(ticketsFor()).length ? '' : 'Здесь появится билет после нажатия «Иду» в афише.');
+  const menu = actions();
+  Object.keys(ticketsFor()).forEach(index => button(menu, db.events[index].name, () => ticketCard(Number(index))));
+  button(menu, 'Афиша', agenda);
+  back(menu);
+}
+
+function clubRanking() {
+  const attendees = Object.keys(db.guests).filter(id => visits(id));
+  const repeat = attendees.filter(id => visits(id) >= 2).length;
+  const ratio = attendees.length ? Math.round(repeat / attendees.length * 100) : 0;
+  screen('Рейтинг клубов', club + ' · ' + ratio + '%\nДоля гостей с двумя и более подтверждёнными визитами.');
+  back(actions());
+}
+
+function door() {
+  screen('Проверка билетов', 'Выбери событие, затем введи код под QR билета.');
+  const menu = actions();
+  db.events.forEach((event, index) => {
+    if (!event.off) button(menu, event.name + ' · ' + fmt(event.at), () => scanTicket(index));
+  });
+  if (role === 'Админ') back(menu, admin);
+}
+
+function scanTicket(index, preset = '') {
+  const event = db.events[index];
+  screen(event.name, 'Проверка билета на входе');
+  const [input] = fields([['Код билета', 'text', preset]], 'Проверить билет', raw => {
+    const code = raw.toUpperCase();
+    const found = Object.values(db.tickets).flatMap(tickets => Object.entries(tickets))
+      .find(([, ticket]) => ticket.code === code);
+    if (event.off) message.textContent = 'Событие отменено.';
+    else if (!entryWindow(event)) message.textContent = 'Вход открыт с двух часов до начала и до 12 часов после начала.';
+    else if (!found) message.textContent = 'Билет не найден.';
+    else if (Number(found[0]) !== index) message.textContent = 'Этот билет на другое событие.';
+    else if (found[1].used) message.textContent = 'Билет уже использован.';
+    else {
+      found[1].used = Date.now();
+      save();
+      message.textContent = 'Проходи! Визит подтверждён · +' + visitBonus + ' баллов.';
+    }
+  });
+  const message = status();
+  qrUpload(input, message);
+  const menu = actions();
+  if (ticketsFor()[index]) {
+    button(menu, 'Подставить код тестового гостя', () => { input.value = ticketsFor()[index].code; });
+  }
+  back(menu, door);
+}
+
+function meetArtist(index) {
+  const event = db.events[index];
+  screen('Встреча с артистом', event.name + ' · ' + club + '\nОтсканируй QR артиста или введи код под ним.');
+  const [input] = fields([['Код артиста', 'text']], 'Подтвердить встречу', raw => {
+    message.textContent = recordMeeting(index, raw);
+  });
+  const message = status();
+  qrUpload(input, message);
+  const menu = actions();
+  button(menu, 'Показать тестовые QR артистов', () => artistCodes(index, meetArtist));
+  back(menu, () => eventCard(index));
+}
+
+function recordMeeting(index, raw) {
+  const event = db.events[index];
+  const artist = eventArtists(index).find(artist => artist.code === raw.trim().toUpperCase());
+  if (event.off) return 'Событие отменено.';
+  if (!artist) return 'Код артиста не найден для этого события.';
+  if (db.meetings.some(meeting => meeting.guest === activeGuest && meeting.code === artist.code)) {
+    return 'Встреча уже записана. Баллы за неё начислены.';
+  }
+  if (!entryWindow(event) || !ticketsFor()[index]?.used) return 'Сначала подтверди вход на это событие.';
+  db.meetings.push({ guest: activeGuest, artist: artist.name, event: index, code: artist.code, at: Date.now() });
+  save();
+  return 'Встреча с ' + artist.name + ' записана · +' + artistBonus +
+    ' балла.\nБонус от артиста: «Спасибо, что поймал со мной одну волну!»';
+}
+
+function artistCodes(index, previous) {
+  const event = db.events[index];
+  screen('QR артистов', event.name);
+  for (const artist of eventArtists(index)) {
+    const section = node('section', '', panel);
+    section.className = 'card';
+    node('h3', artist.name, section);
+    qr(section, artist.code, 'QR артиста ' + artist.name);
+    if (role === 'Гость') {
+      button(section, 'Имитировать скан · ' + artist.name, () => {
+        meetArtist(index);
+        panel.querySelector('[role="status"]').textContent = recordMeeting(index, artist.code);
+      });
+    }
+  }
+  back(actions(), () => previous(index));
+}
+
+function artistsRanking() {
+  const artists = new Map();
+  db.events.forEach((event, index) => {
+    if (!event.off || db.meetings.some(meeting => meeting.event === index)) {
+      for (const artist of eventArtists(index)) {
+        if (!artists.has(artist.name.toLowerCase())) {
+          artists.set(artist.name.toLowerCase(), { name: artist.name, guests: new Set() });
+        }
+      }
+    }
+  });
+  for (const meeting of db.meetings) artists.get(meeting.artist.toLowerCase())?.guests.add(meeting.guest);
+  const rows = [...artists.values()].sort((a, b) => b.guests.size - a.guests.size || a.name.localeCompare(b.name));
+  screen('Рейтинг артистов', 'Место зависит от числа разных гостей, отметивших встречу.');
+  const list = node('div', '', panel);
+  let place = 0;
+  let previousCount = -1;
+  rows.forEach(({ name, guests }, index) => {
+    const count = guests.size;
+    if (count !== previousCount) place = index + 1;
+    previousCount = count;
+    const label = count >= 5 ? 'Любимец Круга' : count ? 'На одной волне' : 'Новый артист';
+    const link = artistLink(list, name, label + ' · гостей ' + count, artistsRanking, place);
+    link.classList.add('card', 'artist-rank');
+  });
+  back(actions(), role === 'Админ' ? admin : home);
+}
+
+function connections() {
+  withProfile(() => {
+    screen('Мой круг', 'Покажи свой код другому гостю или введи его код.');
+    qr(panel, guest().code, 'Личный QR гостя');
+    const [input] = fields([['Код другого гостя', 'text']], 'Добавить в круг', raw => {
+      const code = raw.toUpperCase();
+      const found = Object.entries(db.guests).find(([, person]) => person?.code === code);
+      if (!found) {
+        message.textContent = 'Гость с таким кодом не найден в этом демо.';
+        return;
+      }
+      const [id, person] = found;
+      if (id === activeGuest) {
+        message.textContent = 'Это твой личный код.';
+        return;
+      }
+      if (connectedIds().includes(id)) {
+        message.textContent = 'Вы уже добавили друг друга.';
+        return;
+      }
+      db.links.push({ members: [activeGuest, id], at: Date.now() });
+      save();
+      connections();
+      panel.querySelector('[role="status"]').textContent = 'Вы с ' + person.name + ' теперь в круге друг у друга.';
+    });
+    const message = status();
+    qrUpload(input, message);
+    const menu = actions();
+    if (activeGuest !== 'demo') {
+      button(menu, 'Подставить код тестового гостя', () => { input.value = db.guests.demo.code; });
+    }
+    const contacts = connectedIds();
+    node('h3', 'Гости в твоём круге', panel);
+    if (!contacts.length) node('p', 'Здесь появятся гости, с которыми ты обменялся кодом.', panel);
+    for (const id of contacts) {
+      const person = db.guests[id];
+      node('p', person.name + (person.nick === person.name ? '' : ' · ' + person.nick), panel);
+    }
+    back(actions());
+  });
+}
+
+function connectedIds() {
+  return db.links.filter(link => link.members.includes(activeGuest))
+    .map(link => link.members.find(id => id !== activeGuest));
+}
+
+function admin() {
+  screen('Админ', club);
+  const menu = actions();
+  button(menu, 'Проверить билет', door, true);
+  button(menu, 'Добавить вечеринку', create);
+  button(menu, 'События и статистика', stats);
+  button(menu, 'Топ гостей', guestRanking);
+  button(menu, 'Рейтинг артистов', artistsRanking);
+}
+
+function guestRanking() {
+  screen('Топ гостей');
+  const guests = Object.keys(db.guests).filter(id => visits(id)).sort((a, b) => score(b) - score(a));
+  if (!guests.length) node('p', 'Пока никто не прошёл на событие.', panel);
+  guests.forEach(id => {
+    const place = guests.findIndex(other => score(other) === score(id)) + 1;
+    node('p', place + '. ' + db.guests[id].nick + ' · визитов ' + visits(id) + ' · баллов ' + score(id), panel);
+  });
+  back(actions(), admin);
+}
+
+function stats() {
+  screen('События и статистика');
+  db.events.forEach((event, index) => {
+    const section = node('section', '', panel);
+    section.className = 'card';
+    node('h3', event.name, section);
+    const listed = eventTickets(index);
+    const meetings = db.meetings.filter(meeting => meeting.event === index).length;
+    node('p', (event.off ? 'Отменено' : fmt(event.at)) + '\nБилетов ' + listed.length + ' / ' + event.cap +
+      ' · визитов ' + listed.filter(ticket => ticket.used).length + ' · встреч с артистами ' + meetings, section);
+    if (!event.off) {
+      const menu = actions(section);
+      button(menu, 'Проверить билет · ' + event.name, () => scanTicket(index));
+      button(menu, 'QR артистов · ' + event.name, () => artistCodes(index, stats));
+      button(menu, 'Отменить · ' + event.name, () => {
+        screen('Отменить «' + event.name + '»?', 'Гости больше не смогут получить билет или пройти на событие.');
+        const group = actions();
+        button(group, 'Да, отменить', () => {
+          event.off = true;
+          save();
+          stats();
+        });
+        back(group, stats);
+      });
+    }
+  });
+  back(actions(), admin);
+}
+
+function create() {
+  screen('Новая вечеринка');
+  fields([['Название', 'text'], ['Начало по местному времени', 'datetime-local'], ['Описание', 'text'],
+    ['Лайнап (имена через /)', 'text'], ['Цена на входе, ₽', 'number', 0, 0],
+    ['Лимит гостей', 'number', 60, 1]], 'Опубликовать', (name, time, desc, line, price, cap) => {
+    const at = new Date(time).getTime();
+    if (at <= Date.now()) {
+      message.textContent = 'Выбери время в будущем.';
+      return;
+    }
+    if (!line.split(/[/,;]/).some(name => name.trim())) {
+      message.textContent = 'Добавь хотя бы одного артиста.';
+      return;
+    }
+    db.events.push({ name, at, desc, line, price: Number(price), cap: Number(cap) });
+    save();
+    stats();
+  });
+  const message = status();
+  back(actions(), admin);
+}
+
+document.querySelector('#reset').onclick = () => {
+  screen('Сбросить демо?', 'Тестовые профили, билеты, связи в круге, встречи и созданные вечеринки будут удалены из этой копии.');
+  const menu = actions();
+  button(menu, 'Сбросить и начать заново', () => {
+    db = initial();
+    save();
+    role = 'Гость';
+    activeGuest = 'main';
+    rolebar();
+    home();
+  });
+  back(menu);
+};
+
+
+const icons={home:'<path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3z"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',ticket:'<path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM14 7v2m0 3v2m0 3v2"/>',circle:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',scan:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M4 12h16"/>',rank:'<path d="M4 20v-7h4v7m2 0V4h4v16m2 0V9h4v11"/>',star:'<path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',settings:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#141414"/><circle cx="16" cy="12" r="2" fill="#141414"/><circle cx="10" cy="18" r="2" fill="#141414"/>'};
+function ico(id){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg>'}
+let current='home';
+function navTo(key,fn){current=key;tabs();fn();window.scrollTo(0,0)}
+function tabs(){const nav=document.querySelector('#tabs');nav.replaceChildren();let items=role==='Гость'?[['home','Главная',home],['agenda','Афиша',agenda],['ticket','Билеты',tickets],['circle','Круг',connections],['profile','Профиль',profile]]:role==='Артист'?[['home','Мои события',home],['rank','Рейтинг',artistsRanking]]:role==='Админ'?[['home','Обзор',admin],['scan','Проверка',door],['agenda','События',stats],['rank','Рейтинг',guestRanking]]:[['home','Вход',door],['rank','Артисты',artistsRanking]];for(const [key,label,fn] of items){let b=button(nav,'',()=>navTo(key,fn));b.innerHTML=ico(key)+'<span></span>';b.querySelector('span').textContent=label;b.className=current===key?'active':'';b.setAttribute('aria-current',current===key?'page':'false')}}
+rolebar=function(){roles.replaceChildren();let sel=node('select','',roles);sel.className='role-select';sel.setAttribute('aria-label','Тестовая роль');for(const r of ['Гость','Артист','Сотрудник входа','Админ']){let opt=node('option',r,sel);opt.value=r}sel.value=role;sel.onchange=()=>{role=sel.value;current='home';tabs();home()};tabs()};
+const baseScreen = screen;
+screen = function (title, description = '') {
+  if (location.hash.startsWith('#artist=')) history.replaceState(null, '', location.href.split('#')[0]);
+  baseScreen(title, description);
+  tabs();
+  window.scrollTo(0, 0);
+};
+function eyebrow(t){let e=node('div',t,panel);e.className='eyebrow'}
+function section(t,link,fn){let d=node('div','',panel);d.className='sectionhead';node('h3',t,d);if(link)button(d,link,fn).className='link'}
+function tile(group,key,t,sub,fn){let b=button(group,'',fn);b.className='tile';let s=node('span','',b);s.className='symbol';s.innerHTML=ico(key);node('strong',t,b);node('small',sub,b)}
+function eventView(i,parent=panel){let e=db.events[i];let b=button(parent,'',()=>eventCard(i));b.className='event';let poster=node('div','',b);poster.className='poster'+(i%2?' alt':'');node('small','KRUG / '+String(i+1).padStart(2,'0'),poster);node('b',e.name,poster);let body=node('div','',b);body.className='eventbody';let left=node('div','',body);node('strong',e.name,left);node('small',fmt(e.at)+' · '+club,left);let pill=node('span',e.off?'Отменено':e.price?e.price+' ₽':'Free',body);pill.className='pill'}
+function metrics(rows) {
+  const grid = node('div', '', panel);
+  grid.className = 'statgrid';
+  for (const [value, label, open] of rows) {
+    const cell = open ? button(grid, '', open) : node('div', '', grid);
+    cell.className = 'stat';
+    node('b', String(value), cell);
+    node('small', label, cell);
+  }
+}
+function empty(t){node('div',t,panel).className='empty'}
+function personalCode(){withProfile(()=>{screen('Твой личный код','Покажи QR другому гостю. Это не билет на мероприятие.');qr(panel,guest().code,'Личный QR гостя');let a=actions();button(a,'Мой круг',()=>navTo('circle',connections),true);back(a,home)})}
+home=function(){current='home';if(role==='Админ')return admin();if(role==='Сотрудник входа')return door();if(role==='Артист')return artistHome();screen('Привет, '+(guest()?.name||'гость'));eyebrow('ТВОЙ КРУГ. ТВОИ ПРАВИЛА.');let bal=node('div','',panel);bal.className='balance';node('div','ТВОЙ БАЛАНС',bal).className='hint';let pointsButton=button(bal,'',()=>withProfile(()=>pointsHistory(home)));pointsButton.className='balance-points';node('span',String(score(activeGuest)),pointsButton).className='points';node('span','Баллы KRUG ›',pointsButton).className='hint';button(bal,'Мой личный QR-код',personalCode);let g=node('div','',panel);g.className='tiles';tile(g,'ticket','Мои билеты',Object.keys(ticketsFor()).length+' оформлено',()=>navTo('ticket',tickets));tile(g,'circle','Мой круг',connectedIds().length+' в круге',()=>navTo('circle',connections));section('Ближайшие события','Все →',()=>navTo('agenda',agenda));let upcomingList=db.events.map((e,i)=>[e,i]).filter(([e])=>upcoming(e));if(!upcomingList.length)empty('Пока нет ближайших событий');upcomingList.slice(0,2).forEach(([,i])=>eventView(i));section('Комьюнити');let c=node('div','',panel);c.className='tiles';tile(c,'rank','Артисты','Места и статусы',artistsRanking);tile(c,'star','Клубы','Рейтинг посещений',clubRanking)};
+agenda=function(){current='agenda';screen('Афиша','Найди свою волну · '+club);let list=db.events.map((e,i)=>[e,i]).filter(([e])=>upcoming(e));if(!list.length)empty('Нет активных мероприятий');list.forEach(([,i])=>eventView(i))};
+eventCard=function(i){let e=db.events[i];screen(e.name,fmt(e.at)+' · '+club);let post=node('div','',panel);post.className='poster'+(i%2?' alt':'');node('small','KRUG / EVENT',post);node('b',e.name,post);section('О событии');node('p',e.desc,panel);section('Лайнап');for(let art of eventArtists(i)){let row=node('div','',panel);row.className='artistrow';artistLink(row,art.name,artistProfiles[art.name.toLowerCase()]?.genre,()=>eventCard(i))}section('Вход');node('p',(e.price?e.price+' ₽ на входе':'Вход свободный')+' · '+Math.max(0,e.cap-eventTickets(i).length)+' мест осталось',panel);let a=actions();if(ticketsFor()[i])button(a,'Открыть мой билет',()=>ticketCard(i),true);else if(!e.off&&Date.now()<e.at)button(a,'Иду · получить билет',()=>withProfile(()=>book(i)),true);if(!e.off)button(a,'Встреча с артистом',()=>withProfile(()=>meetArtist(i)));back(a,agenda)};
+tickets=function(){current='ticket';screen('Мои билеты','Твой пропуск на события KRUG');let keys=Object.keys(ticketsFor());if(!keys.length){empty('Билетов пока нет. Выбери событие в афише.');button(actions(),'Открыть афишу',()=>navTo('agenda',agenda),true)}keys.forEach(i=>{let e=db.events[i],t=ticketsFor()[i];let b=button(panel,'',()=>ticketCard(Number(i)));b.className='ticket';node('span',e.off?'Отменён':t.used?'Вход подтверждён':'Активный билет',b).className='pill';node('strong',e.name,b);node('small',fmt(e.at)+' · '+club,b);node('small',t.code,b)})};
+function profile() {
+  current = 'profile';
+  withProfile(() => {
+    screen(guest().name, guest().nick + ' · тестовый профиль');
+    metrics([
+      [score(activeGuest), 'Баллы', () => pointsHistory(profile)],
+      [visits(activeGuest), 'Визиты', () => visitHistory()],
+      [connectedIds().length, 'В круге', () => navTo('circle', connections)]
+    ]);
+    const menu = actions();
+    button(menu, 'Мой QR-код', personalCode, true);
+    button(menu, 'История активности', activityHistory);
+    button(menu, 'Сменить тестового гостя', chooseGuest);
+    button(menu, 'Рейтинг клубов', clubRanking);
+    button(menu, 'Рейтинг артистов', artistsRanking);
+    node('p', 'Данные демо сохраняются в текущем браузере.', panel);
+  });
+}
+
+function historyItem(title, details, points) {
+  const item = node('section', '', panel);
+  item.className = 'card history-item';
+  const heading = node('div', '', item);
+  heading.className = 'history-heading';
+  node('h3', title, heading);
+  if (points) node('span', '+' + points, heading).className = 'pill';
+  for (const line of details) node('p', line, item);
+}
+
+function visitHistory(previous = profile) {
+  const records = confirmedVisits(activeGuest).sort((a, b) => b.at - a.at);
+  screen('История визитов', club + ' · ' + records.length + ' подтверждено');
+  if (!records.length) empty('Здесь появятся события после проверки билета на входе.');
+  for (const { event, at } of records) {
+    historyItem(event.name, [
+      'Вход подтверждён · ' + fmt(at),
+      'Начало события · ' + fmt(event.at),
+      event.desc
+    ], visitBonus);
+  }
+  back(actions(), previous);
+}
+
+function pointsHistory(previous) {
+  const records = [
+    ...confirmedVisits(activeGuest).map(({ event, at }) => ({
+      title: 'Вход на событие', detail: event.name, at, points: visitBonus
+    })),
+    ...guestMeetings(activeGuest).map(({ artist, event, at }) => ({
+      title: 'Бонус за встречу', detail: artist + ' · ' + db.events[event].name, at, points: artistBonus
+    }))
+  ].sort((a, b) => b.at - a.at);
+  screen('История баллов', 'Баланс · ' + score(activeGuest) + ' KRUG');
+  if (!records.length) empty('Здесь появятся начисления за вход и встречи с артистами.');
+  for (const { title, detail, at, points } of records) historyItem(title, [detail, fmt(at)], points);
+  back(actions(), previous);
+}
+
+function activityHistory() {
+  screen('История активности');
+  const menu = actions();
+  button(menu, 'История визитов', () => visitHistory(activityHistory));
+  button(menu, 'История баллов', () => pointsHistory(activityHistory));
+  back(menu, profile);
+}
+
+const artistProfiles = Object.assign(Object.create(null), {
+  mira: {
+    artwork: 'mira',
+    genre: 'Электронный лайв',
+    bio: 'Mira строит лайв вокруг мягкого баса, полевых записей и мелодий, которые проступают из шума.',
+    places: ['Тихая набережная перед рассветом', 'Магазин пластинок с секцией эмбиента']
+  },
+  'soft signal': {
+    artwork: 'signal',
+    genre: 'Диджей-сет',
+    bio: 'Soft Signal соединяет тёплый хаус, ломанный ритм и редкие записи, найденные на виниле.',
+    places: ['Бар с винилом и мягким светом', 'Двор с летним кинотеатром']
+  },
+  alta: {
+    artwork: 'alta',
+    genre: 'Ночной сет',
+    bio: 'Alta собирает ночные сеты из упругого техно, сухой перкуссии и протяжных синтезаторных партий.',
+    places: ['Клуб в бывшем промышленном цехе', 'Смотровая площадка над городом']
+  },
+  lumen: {
+    artwork: 'lumen',
+    genre: 'Электро и брейкс',
+    bio: 'Lumen балансирует между электро и брейксом. В сетах много контрастов, пауз и резких смен ритма.',
+    places: ['Пешеходный мост с видом на ночной город', 'Выставка световых инсталляций']
+  }
+});
+
+function artistArtwork(parent, name, size) {
+  const artwork = node('div', '', parent);
+  const design = artistProfiles[name.toLowerCase()]?.artwork || 'default';
+  artwork.className = 'artist-art artist-art--' + design + ' artist-art--' + size;
+  artwork.setAttribute('aria-hidden', 'true');
+  if (size === 'cover') node('span', name, artwork);
+}
+
+function artistHash(name) {
+  return '#artist=' + encodeURIComponent(name.toLowerCase());
+}
+
+function artistLink(parent, name, detail, previous, place) {
+  const link = node('a', '', parent);
+  link.className = 'artist-link';
+  link.href = artistHash(name);
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    artistPage(name, previous);
+  });
+  artistArtwork(link, name, 'thumb');
+  const text = node('span', '', link);
+  node('strong', place ? place + '. ' + name : name, text);
+  if (detail) node('small', detail, text);
+  node('span', '›', link).setAttribute('aria-hidden', 'true');
+  return link;
+}
+
+function artistPage(name, previous = artistsRanking) {
+  const artist = artistProfiles[name.toLowerCase()];
+  screen(name, artist?.genre);
+  history.replaceState(null, '', artistHash(name));
+  artistArtwork(panel, name, 'cover');
+  if (artist) {
+    section('Об артисте');
+    node('p', artist.bio, panel);
+    section('Любимые места');
+    const list = node('ul', '', panel);
+    for (const place of artist.places) node('li', place, list);
+    node('p', 'Демо-профиль', panel).className = 'hint';
+  }
+  const appearances = db.events.map((event, index) => ({ event, index }))
+    .filter(({ event, index }) => !event.off && eventArtists(index)
+      .some(({ name: listed }) => listed.toLowerCase() === name.toLowerCase()));
+  if (appearances.length) {
+    section('События');
+    for (const { index } of appearances) eventView(index);
+  }
+  back(actions(), previous);
+}
+
+function openArtistHash() {
+  if (!location.hash.startsWith('#artist=')) return false;
+  try {
+    const requested = decodeURIComponent(location.hash.slice(8));
+    const artist = db.events.flatMap((_, index) => eventArtists(index))
+      .find(({ name }) => name.toLowerCase() === requested);
+    if (!artist) return false;
+    artistPage(artist.name);
+    return true;
+  } catch {
+    return false;
+  }
+}
+function artistHome(){screen('Кабинет артиста','Демо · выбери событие и открой свой QR');for(let [i,e] of db.events.entries()){if(e.off)continue;let c=node('section','',panel);c.className='card';node('h3',e.name,c);node('p',fmt(e.at),c);for(let art of eventArtists(i)){let m=db.meetings.filter(x=>x.artist===art.name);let b=button(actions(c),art.name+' · '+new Set(m.map(x=>x.guest)).size+' гостей',()=>{screen(art.name,e.name);qr(panel,art.code,'QR артиста');metrics([[new Set(m.map(x=>x.guest)).size,'гостей'],[m.length,'встреч'],[m.length*artistBonus,'баллов гостям']]);button(actions(),'Рейтинг артистов',artistsRanking);back(actions(),artistHome)},true)}}}
+admin=function(){current='home';screen('Управление KRUG','Админ · '+club);metrics([[db.events.filter(e=>!e.off).length,'событий'],[Object.keys(db.guests).filter(id=>db.guests[id]).length,'гостей'],[Object.keys(db.guests).reduce((n,id)=>n+visits(id),0),'визитов']]);section('Быстрые действия');let g=node('div','',panel);g.className='tiles';tile(g,'scan','Проверить билет','Начислить за вход',()=>navTo('scan',door));tile(g,'agenda','Новое событие','Создать афишу',create);tile(g,'rank','Статистика','Билеты и посещения',()=>navTo('agenda',stats));tile(g,'star','Топ гостей','Баллы и визиты',()=>navTo('rank',guestRanking));button(actions(),'Рейтинг артистов',artistsRanking);button(actions(),'Рейтинг клубов',clubRanking)};
+
+save();
+rolebar();
+if (!openArtistHash()) home();
+window.addEventListener('hashchange', openArtistHash);
+</script></body></html>

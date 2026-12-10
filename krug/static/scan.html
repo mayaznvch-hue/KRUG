@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191515">
+  <title>Вход · КРУГ</title>
+  <link rel="icon" href="/assets/krug-peach.png">
+  <link rel="stylesheet" href="/assets/scanner.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="/assets/scanner.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="/assets/krug-peach.png" alt="" width="44" height="44">
+      <span>КРУГ</span>
+      <span class="role">На входе</span>
+    </header>
+    <section class="event">
+      <p class="club" id="club"></p>
+      <h1 id="event">Проверка билетов</h1>
+    </section>
+    <section class="result" id="result" data-tone="idle" aria-live="polite">
+      <span id="result-label">Загружаем вечеринку</span>
+      <p id="result-detail"></p>
+    </section>
+    <button class="camera" id="camera" disabled type="button">
+      <span aria-hidden="true">⌗</span> Сканировать QR
+    </button>
+    <details>
+      <summary>Ввести код вручную</summary>
+      <form id="manual">
+        <label for="code">Код под QR-билетом</label>
+        <input id="code" maxlength="96" placeholder="KRUG1-…" autocapitalize="off"
+               autocomplete="off" spellcheck="false" required disabled>
+        <button id="submit" disabled>Проверить билет</button>
+      </form>
+    </details>
+  </main>
+</body>
+</html>

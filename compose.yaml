@@ -1,0 +1,59 @@
+name: krug
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: krug
+      POSTGRES_USER: krug
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "krug", "-d", "krug"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "postgresql://krug:${POSTGRES_PASSWORD}@db:5432/krug"
+      BOT_TOKEN: "${BOT_TOKEN:?Set BOT_TOKEN in .env}"
+      SCANNER_BASE_URL: "https://${PUBLIC_HOST:?Set PUBLIC_HOST in .env}"
+      BOT_TIMEZONE: "${BOT_TIMEZONE:-Europe/Moscow}"
+      ADMIN_USELESSCOLOUR_ID: "${ADMIN_USELESSCOLOUR_ID:-}"
+      ADMIN_FINES_STUDIO_ID: "${ADMIN_FINES_STUDIO_ID:-}"
+      ADMIN_YURIDIS_QUO_ID: "${ADMIN_YURIDIS_QUO_ID:-}"
+      DEMO_MODE: "${DEMO_MODE:-0}"
+      PRIVACY_TEXT: "${PRIVACY_TEXT:-}"
+      PRIVACY_VERSION: "${PRIVACY_VERSION:-}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/healthz', timeout=3).close()"]
+      interval: 20s
+      timeout: 5s
+      retries: 4
+
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PUBLIC_HOST: "${PUBLIC_HOST}"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  postgres:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  color: #fff3ec;
+  background: #191515;
+  font-family: system-ui, -apple-system, sans-serif;
+  --peach: #ffc3a0;
+  --muted: #d3b9ab;
+  --surface: #271f1e;
+  --border: #51403a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  width: min(100%, 480px);
+  margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: .9rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+header img { border-radius: 50%; }
+.role { margin-left: auto; font-size: .86rem; font-weight: 500; color: var(--muted); letter-spacing: normal; }
+.event { padding: 28px 0 23px; }
+.club { font-size: .92rem; color: var(--peach); margin: 0 0 8px; }
+.club:empty, .result p:empty { display: none; }
+h1 { font-size: clamp(1.7rem, 8vw, 2.45rem); line-height: 1.08; letter-spacing: -.035em; margin: 0; }
+.event, .result { overflow-wrap: anywhere; }
+.result {
+  padding: 21px 18px;
+  min-height: 92px;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.result span { display: block; font-size: 1.23rem; font-weight: 750; }
+.result p { font-size: .92rem; color: inherit; margin: 0; }
+.result[data-tone="good"] { color: #bbf3c9; border-color: #427957; background: #21352a; }
+.result[data-tone="warn"] { color: #ffda95; border-color: #86623d; background: #3e3022; }
+.result[data-tone="bad"] { color: #ffc3ba; border-color: #965249; background: #3c2525; }
+button, input { font: inherit; }
+button {
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  min-height: 48px;
+  padding: 10px 15px;
+  background: var(--surface);
+  color: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:disabled, input:disabled { opacity: .48; cursor: default; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #fff3ec; outline-offset: 3px; }
+.camera { width: 100%; margin-top: 15px; background: var(--peach); color: #2d211b; border: 0; min-height: 55px; }
+.camera span { font-size: 1.3rem; padding-right: 4px; }
+details { margin-top: 21px; color: var(--muted); }
+summary { padding: 5px 0; cursor: pointer; }
+form { display: grid; gap: 9px; padding-top: 13px; font-size: .88rem; }
+input { width: 100%; min-height: 48px; border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: var(--surface); color: #fff3ec; font-size: 16px; }

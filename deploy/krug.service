@@ -1,0 +1,25 @@
+[Unit]
+Description=KRUG Telegram Bot
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=krug
+Group=krug
+WorkingDirectory=/opt/krug
+EnvironmentFile=/etc/krug/krug.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/krug/.venv/bin/python -m krug
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
